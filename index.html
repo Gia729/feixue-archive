@@ -2,26 +2,61 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>飞雪王道 - 贴吧存档</title>
-    <style>
-        body { font-family: "Microsoft YaHei", sans-serif; text-align: center; margin-top: 100px; background: #f4f5f7; color: #333; }
-        h1 { color: #2c3e50; }
-        .container { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
-        a { display: block; font-size: 20px; color: white; text-decoration: none; padding: 20px 40px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: 0.3s; }
-        .wan { background: #3498db; }
-        .qian { background: #e74c3c; }
-        .feixue { background: #9b59b6; }
-        a:hover { transform: translateY(-5px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); opacity: 0.9; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>飞雪档案馆 · 贴吧史料</title>
+    <meta name="description" content="飞雪王道百度贴吧史料存档，保存 24,752 个楼层与当年的文字、图片。">
+    <link rel="stylesheet" href="assets/archive.css">
 </head>
-<body>
-    <h1>📚 飞雪王道百度贴吧史料馆</h1>
-    <div class="container">
-        <!-- 这里的 href 后面填的是你实际的文件名 -->
-        <a href="wan.html" class="wan">👉 阅读：【飞雪王道雪飞王道】厉娜和许飞8料汇总</a>
-        <a href="qian.html" class="qian">👉 阅读：【飞雪王道】许飞和厉娜8料无水精编版</a>
-        <!-- 如果你有第三个文件，也可以用下面这行 -->
-        <!-- <a href="feixue.html" class="feixue">👉 阅读：飞雪专档</a> -->
-    </div>
+<body class="portal-page">
+    <header class="masthead">
+        <div class="shell">
+            <div class="topbar">
+                <span class="brand">飞雪档案馆</span>
+                <span class="topbar-note">非官方粉丝存档</span>
+            </div>
+            <div class="page-head">
+                <p class="eyebrow">百度贴吧 · 史料存档</p>
+                <h1>飞雪王道<br>贴吧史料馆</h1>
+                <p class="page-subtitle">保存 2006 年以来的楼层、图片与旧日讨论。按原帖顺序阅读，可按关键词、日期与图片状态筛选。</p>
+                <p class="page-meta">2 部存档 · 24,752 楼</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="shell">
+        <section class="archive-index" aria-label="存档目录">
+                <a class="archive-row" href="wan.html">
+                    <div class="archive-row-main">
+                        <p class="archive-kicker">万楼帖</p>
+                        <h2>【万楼帖】飞雪王道 8料汇总</h2>
+                        <p class="archive-desc">2006 年开楼，跨越二十年的八料汇总。按原楼层顺序保存文字与图片。</p>
+                    </div>
+                    <div class="archive-row-meta">
+                        <span>23,737 楼</span>
+                        <span>759 张图片</span>
+                        <span>2006-05-27 — 2026-11-10</span>
+                    </div>
+                    <span class="archive-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="archive-row" href="qian.html">
+                    <div class="archive-row-main">
+                        <p class="archive-kicker">千楼帖</p>
+                        <h2>【千楼帖】飞雪王道 无水精编</h2>
+                        <p class="archive-desc">楼主整理的无水精编版，从初识到总决赛，按原楼层重读当年的文字与图片。</p>
+                    </div>
+                    <div class="archive-row-meta">
+                        <span>1,015 楼</span>
+                        <span>330 张图片</span>
+                        <span>2006-08-22 — 2026-11-11</span>
+                    </div>
+                    <span class="archive-arrow" aria-hidden="true">→</span>
+                </a>
+        </section>
+    </main>
+
+    <footer class="shell page-footer">
+        <span>非官方粉丝存档 · 原文与图片版权归原作者所有。</span>
+        <span>飞雪档案馆</span>
+    </footer>
 </body>
 </html>
