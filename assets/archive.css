@@ -372,6 +372,20 @@ img {
     flex-wrap: wrap;
 }
 
+/* 手机筛选工具栏的两个包裹层，桌面端摊平回原有单行布局 */
+.filter-top,
+.filter-controls {
+    display: contents;
+}
+
+.filter-toggle {
+    display: none;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
 .search-field {
     position: relative;
     flex: 1 1 280px;
@@ -395,6 +409,7 @@ img {
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.78);
     font-size: 15px;
+    text-overflow: ellipsis;
     outline: none;
     transition: border-color 0.15s ease, background 0.15s ease;
 }
@@ -988,7 +1003,8 @@ img {
     .filters,
     .archive-row,
     .pagination,
-    .back-link {
+    .back-link,
+    .filter-toggle {
         background: rgba(255, 255, 255, 0.94);
     }
 
@@ -1096,6 +1112,7 @@ img {
     }
 
     .archive-page .back-link {
+        height: 40px;
         margin-bottom: 12px;
     }
 
@@ -1152,25 +1169,150 @@ img {
         display: block;
     }
 
+    body::before {
+        background:
+            radial-gradient(ellipse 130% 46% at 8% -8%, rgba(202, 234, 255, 0.98), rgba(202, 234, 255, 0) 70%),
+            radial-gradient(ellipse 110% 40% at 100% 2%, rgba(224, 243, 255, 0.96), rgba(224, 243, 255, 0) 72%),
+            radial-gradient(ellipse 140% 50% at 50% 104%, rgba(214, 240, 255, 0.85), rgba(214, 240, 255, 0) 72%),
+            linear-gradient(180deg, #eaf7ff 0%, #f7fcff 44%, #ffffff 100%);
+    }
+
+    /* 手机端：黏性玻璃工具条，筛选面板按需展开 */
     .filters {
-        padding: 16px 14px 18px;
+        position: sticky;
+        top: 8px;
+        z-index: 30;
+        margin-top: 8px;
+        padding: 10px;
         border-radius: 20px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(238, 248, 255, 0.72));
+        box-shadow: 0 14px 34px rgba(11, 35, 56, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        -webkit-backdrop-filter: blur(26px) saturate(180%);
+        backdrop-filter: blur(26px) saturate(180%);
     }
 
     .filter-main {
-        gap: 12px;
+        display: block;
+    }
+
+    .filter-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
     }
 
     .search-field {
-        flex-basis: 100%;
+        flex: 1 1 auto;
+        min-width: 0;
     }
 
-    .filter-main .segmented {
-        flex: 0 1 auto;
+    .search-field input {
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .filter-toggle {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 6px;
+        height: 44px;
+        padding: 0 14px;
+        border: 1px solid var(--hairline);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.78);
+        color: var(--ink-soft);
+        font-size: 14px;
+        font-weight: 500;
+        transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .filter-toggle svg {
+        flex: 0 0 auto;
+    }
+
+    .filter-toggle.has-active {
+        border-color: transparent;
+        background: var(--ice);
+        color: var(--ink);
+    }
+
+    .filter-toggle.has-active::after {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--navy);
+    }
+
+    .filter-controls {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .filters.is-expanded .filter-controls {
+        display: flex;
+    }
+
+    .filter-controls .segmented {
+        width: 100%;
+        padding: 2px;
+    }
+
+    .filter-controls .segment {
+        display: inline-flex;
+        flex: 1 1 0;
+        align-items: center;
+        justify-content: center;
+        min-height: 38px;
+        padding: 0 12px;
+    }
+
+    .floor-jump {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .floor-jump input {
+        flex: 1 1 auto;
+        width: auto;
+        height: 44px;
+        font-size: 16px;
+        text-align: left;
+    }
+
+    #floor-go {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 44px;
+        padding: 0 20px;
+        border: 1px solid var(--hairline);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.82);
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    #floor-go:hover {
+        border-color: rgba(11, 35, 56, 0.3);
+        text-decoration: none;
     }
 
     .filter-secondary {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
         gap: 12px;
+        margin-top: 12px;
+    }
+
+    .filters.is-expanded .filter-secondary {
+        display: flex;
     }
 
     .date-range {
@@ -1178,28 +1320,113 @@ img {
     }
 
     .date-field {
-        flex: 1 1 auto;
+        flex: 1 1 0;
+        min-width: 0;
     }
 
     .date-trigger {
         width: 100%;
+        height: 44px;
+        padding: 0 12px;
         justify-content: center;
+        font-size: 13.5px;
     }
 
-    .filter-secondary .segmented {
-        flex: 1 1 auto;
+    .date-native {
+        height: 44px;
     }
 
     .date-sep {
         flex: 0 0 auto;
     }
 
+    .filter-secondary .segmented {
+        width: 100%;
+        padding: 2px;
+    }
+
+    .filter-secondary .segment {
+        display: inline-flex;
+        flex: 1 1 0;
+        align-items: center;
+        justify-content: center;
+        min-height: 38px;
+        padding: 0 10px;
+        font-size: 13.5px;
+    }
+
     .reset-button {
         margin-left: 0;
     }
 
+    .reset-button:not([hidden]) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 44px;
+        border: 1px solid var(--hairline);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.82);
+        font-size: 14px;
+    }
+
+    .reset-button:hover:not(:disabled) {
+        border-color: rgba(11, 35, 56, 0.3);
+        text-decoration: none;
+    }
+
+    .filter-status {
+        margin-top: 12px;
+    }
+
+    .filters:not(.is-expanded) .filter-status {
+        display: none;
+    }
+
     .results {
-        margin-top: 28px;
+        margin-top: 22px;
+        scroll-margin-top: 88px;
+    }
+
+    .pagination {
+        gap: 10px 8px;
+        padding: 12px;
+        border-radius: 18px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(233, 246, 255, 0.55));
+    }
+
+    .page-button,
+    .page-number {
+        height: 44px;
+    }
+
+    .page-number {
+        min-width: 44px;
+    }
+
+    .page-jump input {
+        height: 44px;
+        font-size: 16px;
+    }
+
+    #page-go {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 44px;
+        padding: 0 18px;
+        border: 1px solid var(--hairline);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.82);
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    #page-go:hover {
+        border-color: rgba(11, 35, 56, 0.3);
+        text-decoration: none;
     }
 
     .list-summary {
@@ -1287,11 +1514,20 @@ img {
     }
 
     .filter-secondary .segment {
-        flex: 1 0 auto;
+        flex: 1 1 0;
     }
 
     .lightbox {
         width: calc(100% - 16px);
+    }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    @media (max-width: 760px) {
+        .filters,
+        .pagination {
+            background: rgba(255, 255, 255, 0.96);
+        }
     }
 }
 

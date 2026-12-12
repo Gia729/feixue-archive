@@ -8,6 +8,8 @@
     const fmt = (value) => numberFormat.format(value);
 
     const el = {
+        filters: document.querySelector('.filters'),
+        filterToggle: document.getElementById('filter-toggle'),
         search: document.getElementById('search-input'),
         opFilter: document.getElementById('op-filter'),
         mediaFilter: document.getElementById('media-filter'),
@@ -348,7 +350,21 @@
         window.history.replaceState(null, '', url);
     }
 
+    function setFilterExpanded(expanded) {
+        if (!el.filters || !el.filterToggle) return;
+        el.filters.classList.toggle('is-expanded', expanded);
+        el.filterToggle.setAttribute('aria-expanded', String(expanded));
+        const label = el.filterToggle.querySelector('.filter-toggle-label');
+        if (label) label.textContent = expanded ? '收起' : '筛选';
+    }
+
+    function collapseFilterPanel() {
+        if (window.matchMedia('(min-width: 761px)').matches) return;
+        setFilterExpanded(false);
+    }
+
     function scrollToResults() {
+        collapseFilterPanel();
         el.results.scrollIntoView({
             behavior: prefersReducedMotion() ? 'auto' : 'smooth',
             block: 'start'
@@ -420,7 +436,9 @@
     }
 
     function updateResetVisibility() {
-        el.resetFilters.hidden = !hasActiveFilters();
+        const active = hasActiveFilters();
+        el.resetFilters.hidden = !active;
+        el.filterToggle?.classList.toggle('has-active', active);
     }
 
     function ensureSearchIndex() {
@@ -565,6 +583,7 @@
         updateDateLabels();
         updateResetVisibility();
         applyFilters({ immediate: true });
+        collapseFilterPanel();
     }
 
     function findFloor(floors, target) {
@@ -653,12 +672,19 @@
             ensureSearchIndex().catch(() => {});
         });
 
+        if (el.filterToggle) {
+            el.filterToggle.addEventListener('click', () => {
+                setFilterExpanded(!el.filters.classList.contains('is-expanded'));
+            });
+        }
+
         el.opFilter.addEventListener('click', (event) => {
             const button = event.target.closest('.segment');
             if (!button) return;
             state.op = button.dataset.op === '1';
             setSegment(el.opFilter, 'op', button.dataset.op);
             applyFilters({ immediate: true });
+            collapseFilterPanel();
         });
 
         el.mediaFilter.addEventListener('click', (event) => {
@@ -667,6 +693,7 @@
             state.media = button.dataset.media;
             setSegment(el.mediaFilter, 'media', state.media);
             applyFilters({ immediate: true });
+            collapseFilterPanel();
         });
 
         el.fromTrigger.addEventListener('click', () => {
@@ -688,7 +715,10 @@
         el.fromDate.addEventListener('change', onDateChange);
         el.toDate.addEventListener('change', onDateChange);
 
-        el.resetFilters.addEventListener('click', () => resetFilters());
+        el.resetFilters.addEventListener('click', () => {
+            resetFilters();
+            collapseFilterPanel();
+        });
 
         el.floorGo.addEventListener('click', jumpToFloor);
         el.floorInput.addEventListener('keydown', (event) => {

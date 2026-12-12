@@ -18,7 +18,7 @@
                     <span>返回档案馆</span>
                 </a>
                 <h1>【千楼帖】飞雪王道 <br class="archive-title-break">无水精编</h1>
-                <p class="page-subtitle">保存 1,015 楼 · 找回 330 张图片 · 696 个图片链接</p>
+                <p class="page-subtitle">保存 1,015 楼 · 找回 330 张图片 · <span class="nowrap">696 个图片链接</span></p>
                 <p class="page-meta">2006-08-22 — 2026-11-11 · 898 楼楼主发言</p>
             </div>
         </div>
@@ -28,24 +28,36 @@
         <section class="filters" aria-label="筛选">
             <div class="filter-bar" role="search">
                 <div class="filter-main">
-                    <div class="search-field">
-                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                            <circle cx="10.5" cy="10.5" r="6.5"></circle>
-                            <path d="m16 16 4.5 4.5" stroke-linecap="round"></path>
-                        </svg>
-                        <input id="search-input" type="search" placeholder="搜索正文或作者…" autocomplete="off" aria-label="搜索正文或作者">
+                    <div class="filter-top">
+                        <div class="search-field">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                                <path d="m16 16 4.5 4.5" stroke-linecap="round"></path>
+                            </svg>
+                            <input id="search-input" type="search" placeholder="搜索正文或作者" autocomplete="off" aria-label="搜索正文或作者">
+                        </div>
+                        <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-controls filter-secondary">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M4 7h9M19 7h1M4 17h1M11 17h9" stroke-linecap="round"></path>
+                                <circle cx="16" cy="7" r="2.4"></circle>
+                                <circle cx="8" cy="17" r="2.4"></circle>
+                            </svg>
+                            <span class="filter-toggle-label">筛选</span>
+                        </button>
                     </div>
-                    <div class="segmented" id="op-filter" role="group" aria-label="楼层范围">
-                        <button type="button" class="segment is-active" data-op="0" aria-pressed="true">全部楼层</button>
-                        <button type="button" class="segment" data-op="1" aria-pressed="false">只看楼主</button>
-                    </div>
-                    <div class="floor-jump">
-                        <label class="sr-only" for="floor-input">跳转楼层</label>
-                        <input id="floor-input" type="number" inputmode="numeric" min="1" max="1195" placeholder="楼层">
-                        <button type="button" class="text-button" id="floor-go">跳转</button>
+                    <div class="filter-controls" id="filter-controls">
+                        <div class="segmented" id="op-filter" role="group" aria-label="楼层范围">
+                            <button type="button" class="segment is-active" data-op="0" aria-pressed="true">全部楼层</button>
+                            <button type="button" class="segment" data-op="1" aria-pressed="false">只看楼主</button>
+                        </div>
+                        <div class="floor-jump">
+                            <label class="sr-only" for="floor-input">跳转楼层</label>
+                            <input id="floor-input" type="number" inputmode="numeric" min="1" max="1195" placeholder="楼层">
+                            <button type="button" class="text-button" id="floor-go">跳转</button>
+                        </div>
                     </div>
                 </div>
-                <div class="filter-secondary">
+                <div class="filter-secondary" id="filter-secondary">
                     <div class="date-range">
                         <span class="date-field">
                             <button type="button" class="date-trigger" id="from-trigger" aria-label="选择起始日期">
