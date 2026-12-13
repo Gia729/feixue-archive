@@ -34,6 +34,13 @@
         pageIndicator: document.getElementById('page-indicator'),
         pageInput: document.getElementById('page-input'),
         pageGo: document.getElementById('page-go'),
+        toTop: document.getElementById('to-top'),
+        dateDialog: document.getElementById('date-dialog'),
+        dateDialogTitle: document.getElementById('date-dialog-title'),
+        dateDialogInput: document.getElementById('date-dialog-input'),
+        dateDialogClear: document.getElementById('date-dialog-clear'),
+        dateDialogCancel: document.getElementById('date-dialog-cancel'),
+        dateDialogConfirm: document.getElementById('date-dialog-confirm'),
         lightbox: document.getElementById('lightbox'),
         lightboxImage: document.getElementById('lightbox-image'),
         lightboxClose: document.getElementById('lightbox-close')
@@ -59,6 +66,7 @@
 
     let searchTimer = null;
     let eventsBound = false;
+    let dateTarget = null;
 
     function escapeHtml(value) {
         return String(value ?? '').replace(/[&<>"']/g, (char) => ({
@@ -587,6 +595,56 @@
         applyFilters();
     }
 
+    function isTouchLike() {
+        return window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    }
+
+    function closeDateDialog() {
+        if (!el.dateDialog) return;
+        if (el.dateDialog.open && typeof el.dateDialog.close === 'function') {
+            el.dateDialog.close();
+        } else {
+            el.dateDialog.removeAttribute('open');
+        }
+    }
+
+    function openDateDialog(kind) {
+        if (!el.dateDialog) return;
+        dateTarget = kind;
+        const stats = state.manifest?.stats || {};
+        const min = stats.minDate || '2006-01-01';
+        const max = stats.maxDate || new Date().toISOString().slice(0, 10);
+        const current = kind === 'from' ? state.from : state.to;
+
+        el.dateDialogTitle.textContent = kind === 'from' ? '选择起始日期' : '选择结束日期';
+        el.dateDialogInput.min = min;
+        el.dateDialogInput.max = max;
+        el.dateDialogInput.value = current || (kind === 'from' ? min : max);
+
+        if (typeof el.dateDialog.showModal === 'function') {
+            el.dateDialog.showModal();
+        } else {
+            el.dateDialog.setAttribute('open', '');
+        }
+    }
+
+    function applyDateDialog(clear) {
+        if (!dateTarget) return;
+        const value = clear ? '' : el.dateDialogInput.value;
+        if (dateTarget === 'from') {
+            el.fromDate.value = value;
+        } else {
+            el.toDate.value = value;
+        }
+        dateTarget = null;
+        closeDateDialog();
+        onDateChange();
+    }
+
+    function updateToTop() {
+        el.toTop?.classList.toggle('is-visible', window.scrollY > 600);
+    }
+
     function findFloor(floors, target) {
         let low = 0;
         let high = floors.length - 1;
@@ -698,6 +756,10 @@
         });
 
         el.fromTrigger.addEventListener('click', () => {
+            if (isTouchLike()) {
+                openDateDialog('from');
+                return;
+            }
             try {
                 el.fromDate.showPicker();
             } catch {
@@ -706,6 +768,10 @@
         });
 
         el.toTrigger.addEventListener('click', () => {
+            if (isTouchLike()) {
+                openDateDialog('to');
+                return;
+            }
             try {
                 el.toDate.showPicker();
             } catch {
@@ -715,6 +781,25 @@
 
         el.fromDate.addEventListener('change', onDateChange);
         el.toDate.addEventListener('change', onDateChange);
+
+        el.dateDialogConfirm?.addEventListener('click', () => applyDateDialog(false));
+        el.dateDialogClear?.addEventListener('click', () => applyDateDialog(true));
+        el.dateDialogCancel?.addEventListener('click', closeDateDialog);
+        el.dateDialog?.addEventListener('click', (event) => {
+            if (event.target === el.dateDialog) closeDateDialog();
+        });
+        el.dateDialog?.addEventListener('close', () => {
+            dateTarget = null;
+        });
+
+        el.toTop?.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+            });
+        });
+        window.addEventListener('scroll', updateToTop, { passive: true });
+        updateToTop();
 
         el.resetFilters.addEventListener('click', () => {
             resetFilters();
