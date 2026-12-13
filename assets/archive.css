@@ -73,6 +73,13 @@ a {
     -webkit-tap-highlight-color: transparent;
 }
 
+button,
+input,
+.segment,
+.filter-toggle {
+    touch-action: manipulation;
+}
+
 a {
     color: inherit;
 }
@@ -1194,10 +1201,29 @@ img {
         margin-top: 8px;
         padding: 10px;
         border-radius: 20px;
+        background: transparent;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        isolation: isolate;
+    }
+
+    /* 玻璃放在伪元素上，避免 iOS Safari 把 backdrop-filter 的子控件命中区域算偏 */
+    .filters::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
         background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(238, 248, 255, 0.72));
         box-shadow: 0 14px 34px rgba(11, 35, 56, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.92);
         -webkit-backdrop-filter: blur(26px) saturate(180%);
         backdrop-filter: blur(26px) saturate(180%);
+        pointer-events: none;
+    }
+
+    .segmented {
+        overflow: hidden;
     }
 
     .filter-main {
@@ -1528,6 +1554,18 @@ img {
 
     .lightbox {
         width: calc(100% - 16px);
+    }
+}
+
+/* iOS Safari 的 backdrop-filter 曾出现命中区域偏移，导致筛选栏按钮点不动。
+   保留半透明冰蓝质感，但在 iOS 上关闭模糊，优先保证可点击。 */
+@supports (-webkit-touch-callout: none) {
+    @media (max-width: 760px) {
+        .filters::before {
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(238, 248, 255, 0.92));
+        }
     }
 }
 
