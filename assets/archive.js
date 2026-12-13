@@ -582,8 +582,9 @@
         state.to = to;
         updateDateLabels();
         updateResetVisibility();
-        applyFilters({ immediate: true });
-        collapseFilterPanel();
+        // 只更新结果，不滚动、不收起面板：iOS 打开日期选择器时可能立刻触发 change，
+        // 若此时收起面板/滚动页面，用户会来不及选日期。
+        applyFilters();
     }
 
     function findFloor(floors, target) {
