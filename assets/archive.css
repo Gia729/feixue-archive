@@ -557,6 +557,15 @@ img {
     pointer-events: none;
 }
 
+/* 触屏设备直接让原生日期输入接管点击，避免部分手机浏览器不支持 showPicker */
+@media (hover: none), (pointer: coarse) {
+    .date-native {
+        z-index: 1;
+        pointer-events: auto;
+        cursor: pointer;
+    }
+}
+
 .date-sep {
     color: var(--ink-faint);
     font-size: 13px;
