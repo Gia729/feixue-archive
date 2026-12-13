@@ -1091,14 +1091,32 @@ img {
 }
 
 .date-dialog-actions .text-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     height: 40px;
-    padding: 0 4px;
+    padding: 0;
     font-size: 14px;
+}
+
+#date-dialog-cancel {
+    height: 40px;
+    padding: 0 18px;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--ink-soft);
+}
+
+#date-dialog-cancel:hover {
+    border-color: rgba(11, 35, 56, 0.3);
+    color: var(--ink);
+    text-decoration: none;
 }
 
 .date-dialog-confirm {
     height: 40px;
-    padding: 0 20px;
+    padding: 0 22px;
     border: 0;
     border-radius: 999px;
     background: var(--navy);
@@ -1640,6 +1658,7 @@ img {
     }
 
     .date-dialog-actions .text-button,
+    #date-dialog-cancel,
     .date-dialog-confirm {
         height: 44px;
     }

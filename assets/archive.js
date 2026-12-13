@@ -626,6 +626,13 @@
         } else {
             el.dateDialog.setAttribute('open', '');
         }
+
+        // 不要把焦点放在日期输入上，避免打开弹窗时就选中/弹出原生日期控件。
+        try {
+            el.dateDialogConfirm.focus({ preventScroll: true });
+        } catch {
+            el.dateDialogConfirm.focus();
+        }
     }
 
     function applyDateDialog(clear) {
